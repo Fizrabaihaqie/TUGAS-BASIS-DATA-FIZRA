@@ -1,0 +1,192 @@
+Microsoft Windows [Version 10.0.26200.8737]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\lenovo2>cd C:\xamppp\mysql\bin
+The system cannot find the path specified.
+
+C:\Users\lenovo2>cd C:\xampp\mysql\bin
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create Database Sekolah;
+Query OK, 1 row affected (0.008 sec)
+
+MariaDB [(none)]>
+MariaDB [(none)]> use sekolah;
+Database changed
+MariaDB [sekolah]> create table siswa(
+    -> id INT AUTO_INCREMENT PRIMARY KEY,
+    -> nama varchar (100),
+    -> kelas varchar (20),
+    -> alamat varchar (100)
+    ->
+    -> );
+Query OK, 0 rows affected (0.034 sec)
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 9
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use sekolah;
+Database changed
+
+MariaDB [sekolah]> insert into siswa (nama, kelas, alamat) values
+    -> ('taufik','XI RPL2','Medan'),
+    -> ('rizqi','XI RPL2','Medan'),
+    -> ('fizra','XI RPL2','Medan'),
+    -> ('rasya','XI RPL2','Medan'),
+    -> ('asnaeb','XI RPL2','Medan');
+Query OK, 5 rows affected (0.081 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [sekolah]> select * from siswa;
++----+--------+---------+--------+
+| id | nama   | kelas   | alamat |
++----+--------+---------+--------+
+|  1 | taufik | XI RPL2 | Medan  |
+|  2 | rizqi  | XI RPL2 | Medan  |
+|  3 | fizra  | XI RPL2 | Medan  |
+|  4 | rasya  | XI RPL2 | Medan  |
+|  5 | asnaeb | XI RPL2 | Medan  |
++----+--------+---------+--------+
+5 rows in set (0.015 sec)
+
+MariaDB [sekolah]> update siswa
+    -> set alamat = 'Siantar'
+    -> where id = 5;
+Query OK, 1 row affected (0.037 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [sekolah]> select* from siswa;
++----+--------+---------+---------+
+| id | nama   | kelas   | alamat  |
++----+--------+---------+---------+
+|  1 | taufik | XI RPL2 | Medan   |
+|  2 | rizqi  | XI RPL2 | Medan   |
+|  3 | fizra  | XI RPL2 | Medan   |
+|  4 | rasya  | XI RPL2 | Medan   |
+|  5 | asnaeb | XI RPL2 | Siantar |
++----+--------+---------+---------+
+5 rows in set (0.001 sec)
+
+MariaDB [sekolah]> update siswa
+    -> set alamat = 'Binjai'
+    -> where id = 2;
+Query OK, 1 row affected (0.009 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [sekolah]> update siswa
+    -> set alamat = 'Lubuk Pakam'
+    -> where id = 3;
+Query OK, 1 row affected (0.009 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [sekolah]> update siswa
+    -> set alamat = 'Tebing Tinggi'
+    -> where id = 5;
+Query OK, 1 row affected (0.008 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [sekolah]> select* from siwa;
+ERROR 1146 (42S02): Table 'sekolah.siwa' doesn't exist
+MariaDB [sekolah]> select* from siswa;
++----+--------+---------+---------------+
+| id | nama   | kelas   | alamat        |
++----+--------+---------+---------------+
+|  1 | taufik | XI RPL2 | Medan         |
+|  2 | rizqi  | XI RPL2 | Binjai        |
+|  3 | fizra  | XI RPL2 | Lubuk Pakam   |
+|  4 | rasya  | XI RPL2 | Medan         |
+|  5 | asnaeb | XI RPL2 | Tebing Tinggi |
++----+--------+---------+---------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sekolah]> delete from siswa
+    -> where id = 5;
+Query OK, 1 row affected (0.007 sec)
+
+MariaDB [sekolah]> select* from siswa;
++----+--------+---------+-------------+
+| id | nama   | kelas   | alamat      |
++----+--------+---------+-------------+
+|  1 | taufik | XI RPL2 | Medan       |
+|  2 | rizqi  | XI RPL2 | Binjai      |
+|  3 | fizra  | XI RPL2 | Lubuk Pakam |
+|  4 | rasya  | XI RPL2 | Medan       |
++----+--------+---------+-------------+
+4 rows in set (0.001 sec)
+
+MariaDB [sekolah]> select* from siswa
+    -> order by nama ASC;
++----+--------+---------+-------------+
+| id | nama   | kelas   | alamat      |
++----+--------+---------+-------------+
+|  3 | fizra  | XI RPL2 | Lubuk Pakam |
+|  4 | rasya  | XI RPL2 | Medan       |
+|  2 | rizqi  | XI RPL2 | Binjai      |
+|  1 | taufik | XI RPL2 | Medan       |
++----+--------+---------+-------------+
+4 rows in set (0.006 sec)
+
+MariaDB [sekolah]> select count(*) AS jumlah_siswa
+    -> from siswa;
++--------------+
+| jumlah_siswa |
++--------------+
+|            4 |
++--------------+
+1 row in set (0.009 sec)
+
+MariaDB [sekolah]> desc siswa;
++--------+--------------+------+-----+---------+----------------+
+| Field  | Type         | Null | Key | Default | Extra          |
++--------+--------------+------+-----+---------+----------------+
+| id     | int(11)      | NO   | PRI | NULL    | auto_increment |
+| nama   | varchar(100) | YES  |     | NULL    |                |
+| kelas  | varchar(20)  | YES  |     | NULL    |                |
+| alamat | varchar(100) | YES  |     | NULL    |                |
++--------+--------------+------+-----+---------+----------------+
+4 rows in set (0.032 sec)
+
+MariaDB [sekolah]> show tables;
++-------------------+
+| Tables_in_sekolah |
++-------------------+
+| siswa             |
++-------------------+
+1 row in set (0.007 sec)
+
+MariaDB [sekolah]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| pendaftaran_siswa  |
+| performance_schema |
+| phpmyadmin         |
+| rpl1               |
+| sekolah            |
+| sekolah_pengaduan  |
+| siswa              |
+| siswarpl1          |
+| test               |
++--------------------+
+11 rows in set (0.089 sec)
+
+MariaDB [sekolah]> exit;
+Bye
